@@ -1,0 +1,15 @@
+security_id,security_type,payment_date,payment_per_100_face,cash_flow_source
+91282CPS4,treasury_note,2026-12-31,1.6875,https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20251222_3.pdf
+91282CPS4,treasury_note,2027-06-30,1.6875,https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20251222_3.pdf
+91282CPS4,treasury_note,2027-12-31,101.6875,https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20251222_3.pdf
+91282CMP3,treasury_note,2027-02-28,102.0625,https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20250224_3.pdf
+91282CQH7,treasury_note,2027-03-31,1.9375,https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20260324_2.pdf
+91282CQH7,treasury_note,2027-09-30,1.9375,https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20260324_2.pdf
+91282CQH7,treasury_note,2028-03-31,101.9375,https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20260324_2.pdf
+DEMO-STRIP-2026-12-31,strip,2026-12-31,100.0000,synthetic
+DEMO-STRIP-2027-02-28,strip,2027-02-28,100.0000,synthetic
+DEMO-STRIP-2027-03-31,strip,2027-03-31,100.0000,synthetic
+DEMO-STRIP-2027-06-30,strip,2027-06-30,100.0000,synthetic
+DEMO-STRIP-2027-09-30,strip,2027-09-30,100.0000,synthetic
+DEMO-STRIP-2027-12-31,strip,2027-12-31,100.0000,synthetic
+DEMO-STRIP-2028-03-31,strip,2028-03-31,100.0000,synthetic
