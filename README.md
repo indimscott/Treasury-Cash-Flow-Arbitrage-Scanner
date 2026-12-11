@@ -32,6 +32,33 @@ Then run the installed command with paths to your two CSVs. The paths below assu
 uv run treasury-scan securities.csv quotes.csv --cost 0.10
 ```
 
+### CSV input format
+
+Use these exact column names in the header row. Use the same security ID in both files to link a quote to its payment schedule.
+
+#### `securities.csv`
+
+| Required column | Value |
+| --- | --- |
+| `security_id` | Security identifier, such as a Treasury note CUSIP. Repeat it for each scheduled payment on that note. |
+| `security_type` | `treasury_note` or `strip`. |
+| `payment_date` | Payment date in `YYYY-MM-DD` format. |
+| `payment_per_100_face` | Positive cash payment in dollars per $100 of security face value. Include principal in the note’s maturity payment. Each STRIP pays `100`. |
+
+Include at least one Treasury note. Use one row per STRIP and at most one STRIP per payment date. The scanner considers payments after settlement and matches them to STRIPS by exact date. The demo’s `cash_flow_source` column is optional.
+
+#### `quotes.csv`
+
+| Required column | Value |
+| --- | --- |
+| `security_id` | Identifier matching the entry in `securities.csv`. |
+| `quote_timestamp_utc` | ISO 8601 timestamp with a timezone, such as `2026-12-09T18:00:00Z`. |
+| `settlement_date` | Settlement date in `YYYY-MM-DD` format. |
+| `bid_dirty_per_100_face` | Positive bid price in dollars per $100 of security face value, including any accrued interest. |
+| `ask_dirty_per_100_face` | Positive ask price on the same basis, at least as high as the bid. |
+
+Use one quote row per security, with the same timestamp and settlement date on every row. A missing STRIP quote is reported by payment date. The demo’s `quote_source` column is optional.
+
 ### Read the results
 
 The scanner sizes each STRIP position in dollars of STRIP face value per $100 of note face value. It checks both trade directions using ask prices for purchases and bid prices for short sales. Gross gaps, estimated costs, and net gaps are in dollars per $100 of note face value. The demo deducts $0.10 from each gross gap.
