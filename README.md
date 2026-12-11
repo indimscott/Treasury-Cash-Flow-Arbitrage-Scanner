@@ -8,9 +8,11 @@ You’ll need Python 3.11 or later and [uv](https://docs.astral.sh/uv/).
 
 ### Run the demo from the repository
 
-From the repository folder, run the scanner with the two included CSVs.
+Run these commands to clone the repository and scan the two included CSVs.
 
 ```sh
+git clone https://github.com/indimscott/Treasury-Cash-Flow-Arbitrage-Scanner.git
+cd Treasury-Cash-Flow-Arbitrage-Scanner
 uv run --locked --no-editable treasury-scan securities.csv quotes.csv --cost 0.10
 ```
 
@@ -33,6 +35,8 @@ uv run treasury-scan securities.csv quotes.csv --cost 0.10
 ### Read the results
 
 The scanner sizes each STRIP position in dollars of STRIP face value per $100 of note face value. It checks both trade directions using ask prices for purchases and bid prices for short sales. Gross gaps, estimated costs, and net gaps are in dollars per $100 of note face value. The demo deducts $0.10 from each gross gap.
+
+A positive net gap flags a candidate trade for the quoted snapshot after a flat estimated cost. Execution depends on borrowing availability for the short positions, tradable sizes, and actual costs.
 
 | Note | Demo result |
 | --- | --- |
