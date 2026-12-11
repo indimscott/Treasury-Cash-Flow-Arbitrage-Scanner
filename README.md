@@ -4,7 +4,7 @@ This Python command-line tool compares the executable bid and ask prices of a Tr
 
 ## Usage
 
-You’ll need Python 3.11 or later and [uv](https://docs.astral.sh/uv/).
+You’ll need Python 3.10 or later and [uv](https://docs.astral.sh/uv/).
 
 ### Run the demo from the repository
 

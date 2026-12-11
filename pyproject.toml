@@ -3,7 +3,7 @@ name = "treasury-scan"
 version = "0.1.0"
 description = "Scan Treasury note and STRIP quotes for candidate pricing gaps."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]

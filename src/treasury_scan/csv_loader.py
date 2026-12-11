@@ -51,7 +51,10 @@ def load_quotes(quotes_path: Path) -> tuple[dict[str, Quote], date]:
             ask = positive_decimal(row["ask_dirty_per_100_face"])
             if bid > ask or security_id in quotes:
                 raise ValueError(f"Invalid or duplicate quote for {security_id}")
-            timestamp = datetime.fromisoformat(row["quote_timestamp_utc"])
+            timestamp_text = row["quote_timestamp_utc"]
+            if timestamp_text.endswith("Z"):
+                timestamp_text = timestamp_text.removesuffix("Z") + "+00:00"
+            timestamp = datetime.fromisoformat(timestamp_text)
             settlement = date.fromisoformat(row["settlement_date"])
             if timestamp.tzinfo is None:
                 raise ValueError("Quote timestamps must include a timezone")
